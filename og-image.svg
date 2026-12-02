@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset="1" stop-color="#ECEFF0"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <path d="M0 500 C220 430 380 560 620 480 S1000 400 1200 450 V630 H0Z" fill="#DDF0F0"/>
+  <path d="M0 545 C240 480 420 600 660 525 S1020 455 1200 495" fill="none" stroke="#0F6E78" stroke-opacity=".35" stroke-width="4"/>
+  <circle cx="1060" cy="150" r="36" fill="#E8833A"/>
+  <text x="90" y="140" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="34" font-weight="700" fill="#0F6E78">회계과 · 업무 지원 프로그램 의견 조사</text>
+  <text x="90" y="250" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="84" font-weight="800" fill="#1E2A32">회계과 업무 불편 설문</text>
+  <text x="90" y="330" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="38" fill="#4A5863">반복 업무 · 손이 많이 가는 업무를 알려 주세요</text>
+  <rect x="90" y="378" width="236" height="60" rx="30" fill="#0F6E78"/><text x="208" y="419" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="30" font-weight="700" fill="#fff">무기명 설문</text>
+  <rect x="342" y="378" width="236" height="60" rx="30" fill="#fff" stroke="#0F6E78" stroke-width="2"/><text x="460" y="419" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="30" font-weight="700" fill="#0F6E78">약 12~15분</text>
+  <rect x="594" y="378" width="276" height="60" rx="30" fill="#fff" stroke="#0F6E78" stroke-width="2"/><text x="732" y="419" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="30" font-weight="700" fill="#0F6E78">휴대전화로 응답</text>
+</svg>

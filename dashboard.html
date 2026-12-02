@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설문 결과 현황</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: flex-end; justify-content: space-between; margin-bottom: var(--sp-4); }
+  .top h1 { margin: 0; font-size: var(--fs-xl); }
+  .status { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; font-size: var(--fs-sm); color: var(--c-ink-2); }
+  .status .btn { min-height: 36px; padding: 0 var(--sp-3); font-size: var(--fs-sm); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-ok); display: inline-block; margin-right: 4px; }
+  .live-dot.off { background: var(--c-ink-3); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-4); }
+  .tile { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); box-shadow: var(--shadow-1), var(--edge-light); padding: var(--sp-4); }
+  .tile .lbl { font-size: var(--fs-sm); color: var(--c-ink-2); }
+  .tile .val { font-size: var(--fs-2xl); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .tile .sub { font-size: var(--fs-xs); color: var(--c-ink-3); }
+  .grid2 { display: grid; gap: var(--sp-4); grid-template-columns: 1fr; }
+  @media (min-width: 980px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .panel h2 { font-size: var(--fs-lg); }
+  .cap { font-size: var(--fs-sm); color: var(--c-ink-2); margin-bottom: var(--sp-3); }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  th, td { text-align: left; padding: 7px var(--sp-2); border-bottom: 1px solid var(--c-border); vertical-align: middle; }
+  th { color: var(--c-ink-2); font-weight: 600; white-space: nowrap; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.txt { min-width: 220px; }
+  .rank { font-weight: 700; color: var(--c-primary); }
+  .hbar { position: relative; height: 14px; min-width: 90px; border-radius: 0 4px 4px 0; }
+  .hbar > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c-primary); border-radius: 0 4px 4px 0; }
+  .stack { display: flex; gap: 2px; height: 16px; min-width: 160px; }
+  .stack > i { display: block; height: 100%; }
+  .stack > i:first-child { border-radius: 4px 0 0 4px; } .stack > i:last-child { border-radius: 0 4px 4px 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--sp-3); font-size: var(--fs-xs); color: var(--c-ink-2); margin-bottom: var(--sp-2); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .s1 { background: var(--seq-1); } .s2 { background: var(--seq-2); } .s3 { background: var(--seq-3); } .s4 { background: var(--seq-4); } .s5 { background: var(--seq-5); } .s0 { background: var(--c-border-strong); }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); padding: 1px 8px; border-radius: var(--r-pill); border: 1px solid var(--c-border-strong); color: var(--c-ink-2); white-space: nowrap; }
+  .area-tag { font-size: var(--fs-xs); color: var(--c-ink-2); }
+  details { border-top: 1px solid var(--c-border); padding: var(--sp-2) 0; }
+  summary { cursor: pointer; font-weight: 600; padding: var(--sp-1) 0; }
+  .texts { list-style: none; margin: var(--sp-2) 0 0; padding: 0; display: grid; gap: var(--sp-2); }
+  .texts li { background: var(--c-surface-raised); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); white-space: pre-wrap; }
+  .texts li b { color: var(--c-ink-3); font-weight: 600; margin-right: 6px; }
+  #tip { position: fixed; z-index: 20; pointer-events: none; background: var(--c-surface-raised); color: var(--c-ink); border: 1px solid var(--c-border); box-shadow: var(--shadow-2);
+    border-radius: var(--r-sm); padding: 6px 10px; font-size: var(--fs-sm); max-width: 280px; }
+  .key-form { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-3); }
+  .key-form input { flex: 1; min-width: 220px; }
+  .sec-gap { margin-top: var(--sp-4); }
+</style>
+</head>
+<body>
+<div class="wrap wrap-wide">
+  <div class="brand"><span class="brand-dot" aria-hidden="true"></span>회계과 · 업무 불편 설문 (관리자용)</div>
+
+  <div class="top">
+    <div><h1>설문 결과 현황</h1><div class="cap" style="margin:0">무기명 응답의 실시간 집계입니다. 이 주소(관리자 키 포함)는 담당자 외에 공유하지 마십시오.</div></div>
+    <div class="status" aria-live="polite">
+      <span><span class="live-dot" id="live-dot" aria-hidden="true"></span><span id="st-text">대기 중</span></span>
+      <button type="button" class="btn" id="btn-auto" aria-pressed="true">자동 새로고침 켬 (30초)</button>
+      <button type="button" class="btn" id="btn-refresh">지금 새로고침</button>
+    </div>
+  </div>
+
+  <section id="need-key" class="panel" hidden>
+    <h2>관리자 키가 필요합니다</h2>
+    <p class="cap">주소 끝에 <code>#key=관리자키</code>를 붙여 여시거나 아래에 입력하십시오. 키는 이 창에서만 쓰고 기기에 저장하지 않습니다.</p>
+    <form class="key-form" id="key-form">
+      <label class="sr-only" for="key-input">관리자 키</label>
+      <input type="password" id="key-input" autocomplete="off" placeholder="관리자 키">
+      <button class="btn btn-primary" type="submit">결과 보기</button>
+    </form>
+    <div id="key-msg"></div>
+  </section>
+
+  <div id="result" hidden>
+    <div class="tiles" id="tiles"></div>
+
+    <section class="panel">
+      <h2>불편 우선순위 상위 10</h2>
+      <p class="cap">불편 점수 = 겪는 정도 평균(1~5) × 연간 소요 시간 중앙값(빈도 × 1회 소요) × 오류 가중치(1 + 0.5×실수 비율 + 1.0×지적 비율). 해당 없음은 분모에서 빼고, 해당 응답이 2명 이하인 항목은 "표본 부족"으로 순위에서 뺍니다.</p>
+      <div class="tbl-wrap"><table id="tbl-top"></table></div>
+    </section>
+
+    <div class="grid2 sec-gap">
+      <section class="panel" style="margin:0">
+        <h2>영역별 요약</h2>
+        <p class="cap">영역 안 항목들의 응답을 모두 합친 값입니다.</p>
+        <div class="tbl-wrap"><table id="tbl-area"></table></div>
+      </section>
+      <section class="panel" style="margin:0">
+        <h2>있으면 좋은 기능 (F01~F12)</h2>
+        <p class="cap">1 = 필요 없다 … 5 = 꼭 있으면 좋겠다. 평균이 높은 순서입니다.</p>
+        <div class="tbl-wrap"><table id="tbl-feat"></table></div>
+      </section>
+    </div>
+
+    <section class="panel sec-gap">
+      <h2>문항별 응답 분포</h2>
+      <p class="cap">막대 길이는 해당 응답자 중 비율입니다. 막대에 마우스를 올리면 인원이 나옵니다.</p>
+      <div class="legend" aria-label="겪는 정도 범례"><span><b>겪는 정도</b></span><span><i class="s1"></i>1 전혀 불편하지 않다</span><span><i class="s2"></i>2</span><span><i class="s3"></i>3 보통</span><span><i class="s4"></i>4</span><span><i class="s5"></i>5 매우 불편</span></div>
+      <div class="legend" aria-label="빈도 범례"><span><b>빈도</b></span><span><i class="s5"></i>매일</span><span><i class="s4"></i>매주</span><span><i class="s3"></i>매월</span><span><i class="s2"></i>분기</span><span><i class="s1"></i>연</span><span><i class="s0"></i>거의 없음</span></div>
+      <div class="tbl-wrap"><table id="tbl-items"></table></div>
+    </section>
+
+    <div class="grid2 sec-gap">
+      <section class="panel" style="margin:0">
+        <h2>응답자 구성</h2>
+        <p class="cap">맡은 업무(복수 선택)와 경력입니다.</p>
+        <div class="tbl-wrap"><table id="tbl-who"></table></div>
+      </section>
+      <section class="panel" style="margin:0">
+        <h2>걱정되는 점 (W1)</h2>
+        <p class="cap">복수 선택, 응답자 수 기준 비율입니다.</p>
+        <div class="tbl-wrap"><table id="tbl-worry"></table></div>
+      </section>
+    </div>
+
+    <section class="panel sec-gap">
+      <h2>서술형 응답</h2>
+      <p class="cap">보고서에 옮기기 전에 업체·계약·개인을 알 수 있는 내용은 지우십시오.</p>
+      <div id="texts"></div>
+    </section>
+  </div>
+
+  <footer class="foot">관리자 키는 주소에서 지우고 이 창의 메모리에만 둡니다 · 새로 열 때는 다시 입력해야 합니다</footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
